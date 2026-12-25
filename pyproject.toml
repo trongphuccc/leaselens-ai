@@ -1,0 +1,22 @@
+[project]
+name = "leaselens-ai"
+version = "0.1.0"
+description = "RAG auditor for Vietnamese rental contracts with programmatic citation verification"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src", "eval"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# Keeps temporary files inside the project; the shared Windows temp folder can be unreadable.
+addopts = "--basetemp=.pytest_tmp"

@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+
+# Offline / partial evaluation output (only full real benchmarks are versioned)
+eval/results/dry_run/
+eval/results/dry_run_report.json
+eval/results/partial/
+eval/results/partial_report.json
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
