@@ -1,0 +1,25 @@
+{"id": "q01", "query": "Chủ nhà đòi lấy lại phòng giữa hợp đồng vì muốn cho người quen ở, có được không?", "expected_chunk_ids": ["LNO2023_D172_K1"]}
+{"id": "q02", "query": "Bà chủ nhắn tin bắt tôi dọn đi trong vòng 24 tiếng, luật bắt phải cho tôi bao nhiêu ngày để chuẩn bị?", "expected_chunk_ids": ["LNO2023_D172_K4"]}
+{"id": "q03", "query": "Những lý do nào cho phép chủ nhà đuổi khách thuê trước hạn?", "expected_chunk_ids": ["LNO2023_D172_K2"]}
+{"id": "q04", "query": "Chủ trọ tự nhiên tăng tiền phòng mà không nói trước, tôi có thể trả phòng sớm không?", "expected_chunk_ids": ["LNO2023_D172_K3"]}
+{"id": "q05", "query": "Tôi đặt cọc hai tháng, giờ chủ nhà không cho thuê nữa thì tôi được trả lại bao nhiêu?", "expected_chunk_ids": ["BLDS2015_D328_K2"]}
+{"id": "q06", "query": "Hợp đồng ghi trả phòng sớm vì lý do gì cũng mất hết cọc, quy định về cọc thế nào?", "expected_chunk_ids": ["BLDS2015_D328_K2"]}
+{"id": "q07", "query": "Tường bị ố vàng sau hai năm ở, chủ nhà trừ tiền sơn lại vào tiền của tôi có đúng không?", "expected_chunk_ids": ["BLDS2015_D479_K1", "BLDS2015_D482_K1"]}
+{"id": "q08", "query": "Lúc trả phòng tôi phải bàn giao đồ đạc trong tình trạng như thế nào?", "expected_chunk_ids": ["BLDS2015_D482_K1"]}
+{"id": "q09", "query": "Phòng trọ thu 4.000 đồng một số điện trong khi điện lực tính rẻ hơn nhiều", "expected_chunk_ids": ["TT60_2025_D12_K5C"]}
+{"id": "q10", "query": "Bốn sinh viên ở chung thì được tính mấy định mức điện sinh hoạt?", "expected_chunk_ids": ["TT60_2025_D12_K5C"]}
+{"id": "q11", "query": "Gia đình tôi thuê nguyên căn, có được tự đứng tên ký hợp đồng với điện lực không?", "expected_chunk_ids": ["TT60_2025_D12_K5B"]}
+{"id": "q12", "query": "Chủ nhà dùng chìa khóa riêng mở cửa vào phòng lúc tôi đi làm", "expected_chunk_ids": ["HP2013_D22_K2"]}
+{"id": "q13", "query": "Chủ trọ cấm tôi khai báo tạm trú với phường thì có trái luật không?", "expected_chunk_ids": ["LCT2020_D27_K1"]}
+{"id": "q14", "query": "Ở trọ bao lâu thì bắt buộc phải làm thủ tục tạm trú?", "expected_chunk_ids": ["LCT2020_D27_K1"]}
+{"id": "q15", "query": "Nội quy phạt 2 triệu mỗi lần về trễ, mức phạt trong hợp đồng do ai quyết định?", "expected_chunk_ids": ["BLDS2015_D418"]}
+{"id": "q16", "query": "Mái nhà bị dột nặng, ai phải bỏ tiền ra sửa?", "expected_chunk_ids": ["BLDS2015_D477_K1"]}
+{"id": "q17", "query": "Tôi muốn cho bạn thuê lại căn phòng tôi đang thuê thì cần điều kiện gì?", "expected_chunk_ids": ["LNO2023_D170_K4"]}
+{"id": "q18", "query": "Chủ nhà sửa sang lại căn hộ rồi đòi điều chỉnh giá, trường hợp nào được phép?", "expected_chunk_ids": ["LNO2023_D170_K2"]}
+{"id": "q19", "query": "Hợp đồng thuê nhà có cần viết ra giấy không và phải ghi những mục nào?", "expected_chunk_ids": ["LNO2023_D163"]}
+{"id": "q20", "query": "Hợp đồng không ghi thời hạn thì chủ nhà phải báo trước bao nhiêu ngày để kết thúc?", "expected_chunk_ids": ["LNO2023_D171_K2"]}
+{"id": "q21", "query": "Tôi nợ tiền nhà ba tháng liên tục thì có bị cắt hợp đồng không?", "expected_chunk_ids": ["BLDS2015_D481_K2", "LNO2023_D172_K2"]}
+{"id": "q22", "query": "Điều khoản đi ngược lại điều cấm của pháp luật thì có giá trị không?", "expected_chunk_ids": ["BLDS2015_D123", "BLDS2015_D117_K1"]}
+{"id": "q23", "query": "Hai bên có được tự thống nhất giá thuê và cách đóng tiền theo tháng hay theo quý không?", "expected_chunk_ids": ["LNO2023_D170_K1"]}
+{"id": "q24", "query": "Không nói rõ giá thuê trong hợp đồng thì tính theo giá nào?", "expected_chunk_ids": ["BLDS2015_D473"]}
+{"id": "q25", "query": "Hợp đồng không quy định ngày đóng tiền nhà thì tôi phải trả lúc nào?", "expected_chunk_ids": ["BLDS2015_D481_K1"]}
