@@ -1,4 +1,4 @@
-"""Keeps every test offline: no API key is visible and opening a network connection fails."""
+"""Keeps every test offline: no API key is visible and connecting to another machine fails."""
 
 import socket
 
@@ -11,8 +11,16 @@ def offline(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "")
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
 
+    connect = socket.socket.connect
+
     def refuse(*args, **kwargs):
         raise AssertionError("Tests must not open network connections.")
 
-    monkeypatch.setattr(socket.socket, "connect", refuse)
+    def connect_locally(self, address):
+        # On Windows, asyncio connects to itself over loopback when FastAPI's TestClient starts.
+        if isinstance(address, tuple) and address[0] in ("127.0.0.1", "::1"):
+            return connect(self, address)
+        return refuse()
+
+    monkeypatch.setattr(socket.socket, "connect", connect_locally)
     monkeypatch.setattr(socket, "create_connection", refuse)

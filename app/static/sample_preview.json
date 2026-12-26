@@ -1,0 +1,182 @@
+{
+  "has_unfair_clauses": true,
+  "overall_risk": "HIGH_RISK",
+  "risk_score": 90,
+  "summary": "Hợp đồng chứa nhiều điều khoản bất lợi nghiêm trọng cho người thuê, bao gồm việc mất toàn bộ tiền cọc trong mọi trường hợp, chủ nhà tự ý lấy lại phòng quá nhanh chỉ sau 48 giờ và tính tiền điện cao hơn quy định. Người thuê cần đàm phán lại các điều khoản này trước khi ký kết.",
+  "findings": [
+    {
+      "category": "UNFAIR_DEPOSIT_FORFEITURE",
+      "severity": "high",
+      "clause_quote": "Bên B dọn đi vào bất cứ lúc nào, kể cả khi đã ở hết hạn hoặc do lỗi của Bên A, đều không được nhận lại tiền cọc.",
+      "explanation": "Điều khoản này bắt bạn mất toàn bộ tiền đặt cọc ngay cả khi hợp đồng đã kết thúc bình thường hoặc do lỗi của chủ nhà vi phạm hợp đồng, gây thiệt hại tài chính lớn cho bạn.",
+      "suggested_revision": "Tiền đặt cọc sẽ được hoàn trả đầy đủ cho Bên B khi kết thúc hợp đồng mà không có hư hỏng tài sản, hoặc được trả lại gấp đôi nếu lỗi hủy hợp đồng thuộc về Bên A.",
+      "citations": [
+        {
+          "chunk_id": "BLDS2015_D328_K2",
+          "article_ref": "Khoản 2 Điều 328 Bộ luật Dân sự 2015",
+          "relevance_note": "Khi hợp đồng được thực hiện xong hoặc nếu bên nhận đặt cọc từ chối thực hiện, tiền cọc phải được trả lại cho bên đặt cọc.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "category": "EXCESSIVE_UTILITY_MARKUP",
+      "severity": "medium",
+      "clause_quote": "Tiền điện tính 4.500 đồng/kWh theo công tơ phụ, không phụ thuộc hóa đơn của công ty điện lực.",
+      "explanation": "Chủ nhà tính tiền điện theo giá cố định cao và tách rời khỏi hóa đơn thực tế của nhà nước, khiến bạn phải trả tiền điện cao hơn mức quy định.",
+      "suggested_revision": "Tiền điện được tính theo đúng hóa đơn phát hành hằng tháng của đơn vị bán lẻ điện hoặc theo quy định pháp luật hiện hành về giá bán lẻ điện sinh hoạt.",
+      "citations": [
+        {
+          "chunk_id": "TT60_2025_D12_K5C",
+          "article_ref": "Điểm c Khoản 5 Điều 12 Thông tư 60/2025/TT-BCT",
+          "relevance_note": "Tổng tiền điện chủ nhà cho thuê thu của người thuê nhà không được vượt quá tiền điện trong hóa đơn tiền điện hằng tháng do đơn vị bán lẻ điện phát hành.",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "category": "ARBITRARY_LANDLORD_TERMINATION",
+      "severity": "high",
+      "clause_quote": "Khi cần dùng phòng vào việc riêng, Bên A chỉ phải nhắn tin trước 48 giờ. Hết 48 giờ, Bên B phải dọn đi và không được đòi bồi thường.",
+      "explanation": "Chủ nhà có quyền đơn phương lấy lại phòng với thời hạn thông báo quá ngắn (chỉ 48 giờ) mà không có lý do luật định, làm gián đoạn chỗ ở của bạn.",
+      "suggested_revision": "Bên A chỉ được đơn phương chấm dứt hợp đồng trước thời hạn trong các trường hợp luật định và phải thông báo bằng văn bản cho Bên B trước ít nhất 30 ngày.",
+      "citations": [
+        {
+          "chunk_id": "LNO2023_D172_K1",
+          "article_ref": "Khoản 1 Điều 172 Luật Nhà ở 2023",
+          "relevance_note": "Trong thời hạn thuê nhà ở theo thỏa thuận, bên cho thuê không được đơn phương chấm dứt hợp đồng và thu hồi nhà ở trừ các trường hợp luật định.",
+          "verified": true
+        },
+        {
+          "chunk_id": "LNO2023_D172_K4",
+          "article_ref": "Khoản 4 Điều 172 Luật Nhà ở 2023",
+          "relevance_note": "Bên đơn phương chấm dứt hợp đồng thuê nhà ở phải thông báo cho bên kia biết trước ít nhất 30 ngày.",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "missing_protections": [
+    "Biên bản bàn giao trang thiết bị và tình trạng phòng khi nhận nhà",
+    "Thời hạn cụ thể hoàn trả tiền đặt cọc khi kết thúc hợp đồng"
+  ],
+  "source_type": "pdf",
+  "redacted_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nHỢP ĐỒNG THUÊ PHÒNG TRỌ\n(Bản minh họa, mọi thông tin đều là giả định)\nBÊN A (Bên cho thuê): Ông [NAME_1]\nCCCD số: [CCCD_1]. Điện thoại: [PHONE_1]\nSố tài khoản nhận tiền: [BANK_ACCOUNT_1], Ngân hàng Minh Họa\nBÊN B (Bên thuê): Bà [NAME_2]\nCCCD số: [CCCD_2]. Điện thoại: [PHONE_2]\nĐiều 1. Phòng cho thuê. Phòng số 05, diện tích 20 m², tại nhà số 00 đường Ví Dụ, có gác lửng, một máy lạnh và một tủ quần áo. Số người ở tối đa là 02 người.\nĐiều 2. Thời hạn và giá thuê. Hợp đồng kéo dài 12 tháng, từ 01/01/2027 đến hết 31/12/2027.\nGiá thuê 3.800.000 đồng/tháng, trả trong 05 ngày đầu mỗi tháng và giữ nguyên suốt thời hạn thuê.\nĐiều 3. Tiền đặt cọc. Bên B đặt cọc 7.600.000 đồng khi ký hợp đồng. Bên B dọn đi vào bất cứ lúc nào, kể cả khi đã ở hết hạn hoặc do lỗi của Bên A, đều không được nhận lại tiền cọc.\nĐiều 4. Điện, nước. Tiền điện tính 4.500 đồng/kWh theo công tơ phụ, không phụ thuộc hóa đơn của công ty điện lực. Tiền nước theo hóa đơn của đơn vị cấp nước.\nĐiều 5. Lấy lại phòng. Khi cần dùng phòng vào việc riêng, Bên A chỉ phải nhắn tin trước 48 giờ. Hết 48 giờ, Bên B phải dọn đi và không được đòi bồi thường.\nĐiều 6. Đăng ký tạm trú. Bên A đưa giấy tờ nhà cho Bên B làm thủ tục tạm trú ngay trong tuần nhận phòng.\nĐẠI DIỆN BÊN A BÊN B\n[NAME_1] [NAME_2]",
+  "mode": "rag",
+  "prompt_version": "rag_grounded",
+  "model_name": "gemini-3.5-flash-lite",
+  "latency_ms": 3622.4380000003293,
+  "input_tokens": 3399,
+  "output_tokens": 1105,
+  "pii_redacted_counts": {
+    "BANK_ACCOUNT": 1,
+    "CCCD": 2,
+    "PHONE": 2,
+    "NAME": 4
+  },
+  "retrieved_chunks": [
+    {
+      "chunk_id": "TT60_2025_D12_K5C",
+      "article_ref": "Điểm c Khoản 5 Điều 12 Thông tư 60/2025/TT-BCT",
+      "text": "Trường hợp cho sinh viên và người lao động thuê nhà: bên thuê có hợp đồng thuê nhà từ 12 tháng trở lên và có đăng ký tạm trú, thường trú thì chủ nhà hoặc đại diện bên thuê giao kết hợp đồng mua bán điện; thời hạn thuê dưới 12 tháng và chủ nhà không kê khai được đầy đủ số người sử dụng điện thì áp dụng giá bán lẻ điện sinh hoạt bậc 2 (101 - 200 kWh) cho toàn bộ sản lượng; chủ nhà kê khai đủ số người thì cứ 04 người được tính là một hộ sử dụng điện để cấp định mức. Trường hợp người thuê nhà không giao kết hợp đồng trực tiếp với bên bán điện thì tổng tiền điện chủ nhà cho thuê thu của người thuê nhà không được vượt quá tiền điện trong hóa đơn tiền điện hằng tháng do đơn vị bán lẻ điện phát hành.",
+      "score": 0.03278688524590164
+    },
+    {
+      "chunk_id": "BLDS2015_D328_K2",
+      "article_ref": "Khoản 2 Điều 328 Bộ luật Dân sự 2015",
+      "text": "Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác.",
+      "score": 0.03278688524590164
+    },
+    {
+      "chunk_id": "LCT2020_D27_K1",
+      "article_ref": "Khoản 1 Điều 27 Luật Cư trú 2020",
+      "text": "Công dân đến sinh sống tại chỗ ở hợp pháp ngoài phạm vi đơn vị hành chính cấp xã nơi đã đăng ký thường trú để lao động, học tập hoặc vì mục đích khác từ 30 ngày trở lên thì phải thực hiện đăng ký tạm trú.",
+      "score": 0.03278688524590164
+    },
+    {
+      "chunk_id": "LNO2023_D172_K1",
+      "article_ref": "Khoản 1 Điều 172 Luật Nhà ở 2023",
+      "text": "Trong thời hạn thuê nhà ở theo thỏa thuận trong hợp đồng, bên cho thuê không được đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở và thu hồi nhà ở đang cho thuê, trừ trường hợp quy định tại khoản 2 Điều này.",
+      "score": 0.032266458495966696
+    },
+    {
+      "chunk_id": "LNO2023_D170_K1",
+      "article_ref": "Khoản 1 Điều 170 Luật Nhà ở 2023",
+      "text": "Bên cho thuê và bên thuê nhà ở được thỏa thuận về thời hạn thuê, giá thuê và hình thức trả tiền thuê nhà ở theo định kỳ hoặc trả một lần; trường hợp Nhà nước có quy định về giá thuê nhà ở thì các bên phải thực hiện theo quy định đó.",
+      "score": 0.032266458495966696
+    },
+    {
+      "chunk_id": "LNO2023_D163",
+      "article_ref": "Điều 163 Luật Nhà ở 2023",
+      "text": "Hợp đồng về nhà ở do các bên thỏa thuận và phải được lập thành văn bản, bao gồm: họ tên, địa chỉ của các bên; mô tả đặc điểm của nhà ở; giá giao dịch nếu hợp đồng có thỏa thuận về giá; thời hạn và phương thức thanh toán tiền; thời gian giao nhận nhà ở, thời hạn cho thuê; quyền và nghĩa vụ của các bên; cam kết của các bên; thỏa thuận khác; thời điểm có hiệu lực của hợp đồng; ngày, tháng, năm ký kết; chữ ký và ghi rõ họ, tên của các bên.",
+      "score": 0.03225806451612903
+    },
+    {
+      "chunk_id": "LNO2023_D172_K4",
+      "article_ref": "Khoản 4 Điều 172 Luật Nhà ở 2023",
+      "text": "Bên đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở phải thông báo bằng văn bản hoặc bằng hình thức khác theo thỏa thuận trong hợp đồng cho bên kia biết trước ít nhất 30 ngày, trừ trường hợp các bên có thỏa thuận khác; trường hợp vi phạm quy định tại khoản này mà gây thiệt hại thì phải bồi thường theo quy định của pháp luật.",
+      "score": 0.03225806451612903
+    },
+    {
+      "chunk_id": "TT60_2025_D12_K5B",
+      "article_ref": "Điểm b Khoản 5 Điều 12 Thông tư 60/2025/TT-BCT",
+      "text": "Đối với trường hợp cho hộ gia đình thuê: chủ nhà trực tiếp giao kết hợp đồng mua bán điện hoặc ủy quyền cho hộ gia đình thuê nhà giao kết hợp đồng mua bán điện (có cam kết thanh toán tiền điện), mỗi hộ gia đình thuê nhà được tính một định mức.",
+      "score": 0.03225806451612903
+    },
+    {
+      "chunk_id": "BLDS2015_D482_K1",
+      "article_ref": "Khoản 1 Điều 482 Bộ luật Dân sự 2015",
+      "text": "Bên thuê phải trả lại tài sản thuê trong tình trạng như khi nhận, trừ hao mòn tự nhiên hoặc theo đúng như tình trạng đã thỏa thuận; nếu giá trị của tài sản thuê bị giảm sút so với tình trạng khi nhận thì bên cho thuê có quyền yêu cầu bồi thường thiệt hại, trừ hao mòn tự nhiên.",
+      "score": 0.032018442622950824
+    },
+    {
+      "chunk_id": "LNO2023_D172_K3",
+      "article_ref": "Khoản 3 Điều 172 Luật Nhà ở 2023",
+      "text": "Bên thuê nhà ở có quyền đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở khi: a) bên cho thuê nhà ở không sửa chữa nhà ở khi có hư hỏng nặng; b) bên cho thuê nhà ở tăng giá thuê nhà ở bất hợp lý hoặc tăng giá thuê mà không thông báo cho bên thuê nhà ở biết trước theo thỏa thuận trong hợp đồng; c) quyền sử dụng nhà ở bị hạn chế do lợi ích của người thứ ba.",
+      "score": 0.03076923076923077
+    },
+    {
+      "chunk_id": "LNO2023_D170_K4",
+      "article_ref": "Khoản 4 Điều 170 Luật Nhà ở 2023",
+      "text": "Bên thuê có quyền cho thuê lại nhà ở mà mình đã thuê nếu được bên cho thuê đồng ý.",
+      "score": 0.030309988518943745
+    },
+    {
+      "chunk_id": "LNO2023_D170_K2",
+      "article_ref": "Khoản 2 Điều 170 Luật Nhà ở 2023",
+      "text": "Trường hợp bên cho thuê thực hiện cải tạo nhà ở và được bên thuê đồng ý thì bên cho thuê được quyền điều chỉnh giá thuê nhà ở nếu thời gian cho thuê còn lại từ một phần ba thời hạn của hợp đồng thuê nhà ở trở xuống. Giá thuê nhà ở mới do các bên thỏa thuận; trường hợp không thỏa thuận được thì bên cho thuê có quyền đơn phương chấm dứt hợp đồng thuê nhà ở và phải bồi thường cho bên thuê theo quy định của pháp luật.",
+      "score": 0.030117753623188408
+    }
+  ],
+  "citation_verification_summary": {
+    "total": 4,
+    "verified": 4,
+    "checks": [
+      {
+        "chunk_id": "BLDS2015_D328_K2",
+        "article_ref": "Khoản 2 Điều 328 Bộ luật Dân sự 2015",
+        "status": "verified",
+        "article_key": "bộ luật dân sự 2015|328"
+      },
+      {
+        "chunk_id": "TT60_2025_D12_K5C",
+        "article_ref": "Điểm c Khoản 5 Điều 12 Thông tư 60/2025/TT-BCT",
+        "status": "verified",
+        "article_key": "thông tư 60/2025/tt-bct|12"
+      },
+      {
+        "chunk_id": "LNO2023_D172_K1",
+        "article_ref": "Khoản 1 Điều 172 Luật Nhà ở 2023",
+        "status": "verified",
+        "article_key": "luật nhà ở 2023|172"
+      },
+      {
+        "chunk_id": "LNO2023_D172_K4",
+        "article_ref": "Khoản 4 Điều 172 Luật Nhà ở 2023",
+        "status": "verified",
+        "article_key": "luật nhà ở 2023|172"
+      }
+    ]
+  },
+  "disclaimer": "Kết quả chỉ mang tính tham khảo và giáo dục, không phải tư vấn pháp lý. Hãy đối chiếu văn bản chính thức hoặc hỏi luật sư trước khi ký."
+}

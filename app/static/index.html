@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeaseLens AI</title>
+  <meta name="description" content="Audits Vietnamese rental contracts and checks every legal citation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='3' fill='%23141413'/%3E%3Cpath d='M6 4v12h9M10 5h5M10 9h5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11.5M9.5 4l4 4-4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.500 3.200 3.200L13 4.800"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10.500V2.500M4.800 5.700 8 2.500l3.200 3.200M2.500 10.500v3h11v-3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="#auditor" aria-label="LeaseLens, open the auditor">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="3"/><path d="M6 4v12h9M10 5h5M10 9h5"/></svg>
+      LeaseLens <small>v1.0</small>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-auditor" aria-controls="auditor" aria-selected="true">Auditor</button>
+      <button role="tab" id="tab-benchmark" aria-controls="benchmark" aria-selected="false" tabindex="-1">Benchmark</button>
+      <button role="tab" id="tab-corpus" aria-controls="corpus" aria-selected="false" tabindex="-1">Law Corpus &amp; Architecture</button>
+    </nav>
+    <p class="health" id="health" role="status">connecting</p>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Auditor -->
+  <section id="auditor" role="tabpanel" aria-labelledby="tab-auditor">
+    <h1 class="sr-only">Contract auditor</h1>
+    <p class="disclaimer">Reference only — not legal advice. Legal corpus reflects Vietnamese law as of Dec 2026.</p>
+
+    <div class="workbench">
+      <form class="input-panel" id="audit-form">
+        <div class="mode-strip" role="radiogroup" aria-label="Contract source">
+          <label><input type="radio" name="source" value="text" checked><span>Paste Text</span></label>
+          <label><input type="radio" name="source" value="pdf"><span>Upload PDF</span></label>
+          <label><input type="radio" name="source" value="image"><span>Upload Photo</span></label>
+        </div>
+
+        <div id="text-pane" class="pane">
+          <textarea id="contract" maxlength="30000" spellcheck="false" aria-label="Contract text" aria-describedby="privacy input-error" placeholder="Dán toàn bộ hợp đồng thuê vào đây, gồm cả phần thông tin hai bên."></textarea>
+          <span class="counter" id="counter">0 / 30,000</span>
+        </div>
+
+        <div id="file-pane" class="pane" hidden>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="file" aria-describedby="privacy input-error">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+            <span id="drop-text"></span>
+            <small id="drop-limits"></small>
+          </label>
+          <figure class="preview" id="preview" hidden>
+            <div id="preview-body"></div>
+            <figcaption>
+              <span id="preview-name"></span>
+              <button type="button" class="link" id="remove-file">Remove</button>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="input-error" id="input-error" role="alert"></p>
+        <p class="privacy" id="privacy"></p>
+
+        <div class="samples" id="samples" hidden>
+          <h2 class="kicker">Test contracts</h2>
+          <ul id="sample-list"></ul>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" role="radiogroup" aria-label="Audit mode">
+            <label><input type="radio" name="mode" value="rag" checked><span>Hybrid RAG</span></label>
+            <label title="Same model without law excerpts. Useful to see unverified citations."><input type="radio" name="mode" value="no_rag"><span>No-RAG Baseline</span></label>
+          </div>
+          <button class="button primary" id="audit">Audit Contract<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+
+      <article class="report" id="report" aria-label="Audit report" aria-busy="false">
+        <div class="state" id="state-empty">
+          <h2 class="kicker">Audit report</h2>
+          <p class="state-title">No contract audited</p>
+          <p>Paste a lease, upload a file or load a test contract, then choose Audit Contract.</p>
+        </div>
+        <div class="state" id="state-loading" hidden>
+          <h2 class="kicker">Audit running</h2>
+          <p class="state-title mono" id="elapsed">0.0 s</p>
+          <p id="loading-note"></p>
+        </div>
+        <div class="state" id="state-error" hidden>
+          <h2 class="kicker">Audit failed</h2>
+          <p class="state-title">No report was returned</p>
+          <p id="error-text"></p>
+          <button type="button" class="button" id="retry">Audit again</button>
+        </div>
+        <div id="state-result" hidden></div>
+      </article>
+    </div>
+    <p class="sr-only" id="announcer" role="status"></p>
+  </section>
+
+  <!-- Benchmark -->
+  <section id="benchmark" role="tabpanel" aria-labelledby="tab-benchmark" hidden>
+    <header class="page-head">
+      <h1>RAG Evaluation Report</h1>
+      <p class="mono" id="benchmark-meta">Loading the benchmark report.</p>
+    </header>
+    <div id="benchmark-body" hidden>
+      <dl class="headline" id="headline"></dl>
+
+      <div class="pair">
+        <section class="panel">
+          <header><p class="kicker">Table 1</p><h2>No-RAG vs Hybrid RAG</h2></header>
+          <div class="table-scroll">
+            <table class="metrics">
+              <thead><tr><th scope="col">Metric</th><th scope="col">No-RAG</th><th scope="col">RAG</th><th scope="col">Delta</th></tr></thead>
+              <tbody id="audit-metrics"></tbody>
+            </table>
+          </div>
+        </section>
+        <figure class="panel">
+          <figcaption><p class="kicker">Figure 1</p><h2>Audit quality by mode</h2></figcaption>
+          <a href="/assets/eval_rag_vs_norag.png" target="_blank" rel="noopener" title="Open full size"><img src="/assets/eval_rag_vs_norag.png" width="3150" height="1500" alt="Bar chart comparing No-RAG and Hybrid RAG on six quality metrics"></a>
+          <div class="note" id="benchmark-note"></div>
+        </figure>
+      </div>
+
+      <div class="pair">
+        <section class="panel">
+          <header><p class="kicker">Table 2</p><h2>Retrieval ablation</h2></header>
+          <div class="table-scroll">
+            <table class="metrics">
+              <thead><tr><th scope="col">Metric</th><th scope="col">BM25</th><th scope="col">Dense</th><th scope="col">Hybrid RRF</th></tr></thead>
+              <tbody id="retrieval-metrics"></tbody>
+            </table>
+          </div>
+          <div class="note" id="retrieval-note"></div>
+        </section>
+        <figure class="panel">
+          <figcaption><p class="kicker">Figure 2</p><h2>Retrieval quality by method</h2></figcaption>
+          <a href="/assets/eval_retrieval_comparison.png" target="_blank" rel="noopener" title="Open full size"><img src="/assets/eval_retrieval_comparison.png" width="3150" height="1500" alt="Bar chart comparing BM25, dense and hybrid retrieval"></a>
+        </figure>
+      </div>
+
+      <section class="panel block">
+        <header><p class="kicker">Table 3</p><h2>Citation error &amp; hallucination analysis</h2></header>
+        <div class="table-scroll">
+          <table class="errors">
+            <thead><tr><th scope="col">Clause category</th><th scope="col">No-RAG cited</th><th scope="col">Verifier status</th><th scope="col">Hybrid RAG cited</th><th scope="col">Contracts</th></tr></thead>
+            <tbody id="citation-errors"></tbody>
+          </table>
+        </div>
+        <button type="button" class="link more" id="more-errors" hidden></button>
+        <div class="note" id="errors-note"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Law corpus and architecture -->
+  <section id="corpus" role="tabpanel" aria-labelledby="tab-corpus" hidden>
+    <header class="page-head">
+      <h1>Law Corpus &amp; Architecture</h1>
+      <p>One pipeline for text, PDF and photos. Only the photo path sends anything before redaction.</p>
+    </header>
+    <ol class="pipeline" id="pipeline"></ol>
+
+    <section class="panel block">
+      <header class="corpus-head">
+        <div><p class="kicker">Table 4</p><h2>Legal corpus reference</h2></div>
+        <label class="sr-only" for="law-filter">Filter by law</label>
+        <select id="law-filter"><option value="">All laws</option></select>
+        <input type="search" id="corpus-search" placeholder="Search article, keyword or text" aria-label="Search the corpus">
+        <p class="mono" id="corpus-count" role="status"></p>
+      </header>
+      <div class="table-scroll">
+        <table class="corpus">
+          <thead><tr><th scope="col">chunk_id</th><th scope="col">article_ref</th><th scope="col">law_code</th><th scope="col">Excerpt</th><th scope="col"><span class="sr-only">Full text</span></th></tr></thead>
+          <tbody id="corpus-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="trust">
+      <h2>Privacy &amp; legal boundary</h2>
+      <p><strong>Text and selectable PDFs:</strong> names, ID, phone and account numbers and emails are masked on this server before anything is sent to Gemini. The redactor is rule-based and does not mask street addresses.</p>
+      <p><strong>Photos:</strong> the original image goes to Gemini Vision for transcription. Cover ID numbers before you take the picture.</p>
+      <p><strong>Law:</strong> the excerpts are a curated educational reference, not an official database. A verified citation means the excerpt exists and was retrieved, not that a court would agree. This is not legal advice.</p>
+    </aside>
+  </section>
+</main>
+
+<dialog id="law-dialog" aria-labelledby="law-title">
+  <header>
+    <div><p class="kicker" id="law-kicker"></p><h2 id="law-title"></h2></div>
+    <form method="dialog"><button class="button" autofocus>Close</button></form>
+  </header>
+  <div id="law-body"></div>
+</dialog>
+</body>
+</html>
