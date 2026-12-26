@@ -211,7 +211,9 @@ def evaluate_case(auditor: LeaseAuditor, case: ContractCase, mode: AuditMode) ->
         return row | {"status": "schema_invalid", "error": str(exc)}
     except LLMClientError as exc:
         return row | {"status": "api_error", "error": str(exc)}
-    prediction = result.model_dump(mode="json", exclude={"retrieved_chunks", "disclaimer"})
+    # Only what is scored, so new runs keep the format of the saved report.
+    not_scored = {"retrieved_chunks", "disclaimer", "source_type", "redacted_text"}
+    prediction = result.model_dump(mode="json", exclude=not_scored)
     return row | {
         "prediction": prediction,
         "retrieved_chunk_ids": [c.chunk_id for c in result.retrieved_chunks],

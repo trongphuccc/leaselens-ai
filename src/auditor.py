@@ -5,6 +5,14 @@ from collections.abc import Sequence
 
 from src.citation_verifier import verify_findings
 from src.corpus import LegalChunk
+from src.document_loader import (
+    MIN_TEXT_CHARS,
+    InputValidationError,
+    detect_file_type,
+    extract_pdf_text,
+    image_mime_type,
+    normalize_text,
+)
 from src.llm_client import LLMClient
 from src.pii_redactor import redact_pii
 from src.prompt_loader import load_prompt
@@ -14,10 +22,6 @@ from src.schemas import AuditMode, ContractAuditResult, RetrievedChunk
 MAX_CONTRACT_CHARS = 30_000
 MIN_CLAUSE_CHARS = 25
 MODE_PROMPTS: dict[AuditMode, str] = {"no_rag": "baseline_no_rag", "rag": "rag_grounded"}
-
-
-class InputValidationError(ValueError):
-    """The contract text is not acceptable."""
 
 
 # "Điều 3." or "Mục 3:" anywhere after a sentence, and "3." or "3)" at the start of a line.
@@ -100,6 +104,47 @@ class LeaseAuditor:
             input_tokens=result.input_tokens,
             output_tokens=result.output_tokens,
             pii_redacted_counts=pii_report.counts,
+            redacted_text=redacted,
             retrieved_chunks=retrieved,
             citation_verification_summary=summary,
         )
+
+    def audit_image(self, image_bytes: bytes, mode: AuditMode | None = None) -> ContractAuditResult:
+        """Transcribe a photo with Gemini Vision, then audit the transcript like any other text.
+
+        The photo itself reaches the API unmasked. Redaction starts with the transcript.
+        `mode` overrides the mode of this auditor.
+        """
+        if mode not in (None, self._mode):
+            other = LeaseAuditor(
+                self._client, self._corpus, mode, self._retriever, self._top_k, self._retrieval_mode
+            )
+            return other.audit_image(image_bytes)
+
+        transcript = self._client.transcribe(image_bytes, image_mime_type(image_bytes))
+        text = normalize_text(transcript.text)
+        if len(text) < MIN_TEXT_CHARS:
+            raise InputValidationError(
+                "No contract text could be read from this photo. "
+                "Take a sharper picture of the whole page and try again."
+            )
+        result = self.audit(text)
+        # Telemetry covers both model calls.
+        return result.model_copy(
+            update={
+                "source_type": "image",
+                "latency_ms": result.latency_ms + transcript.latency_ms,
+                "input_tokens": _add(result.input_tokens, transcript.input_tokens),
+                "output_tokens": _add(result.output_tokens, transcript.output_tokens),
+            }
+        )
+
+    def audit_file(self, data: bytes) -> ContractAuditResult:
+        """Audit a PDF or a photo, whichever the content turns out to be."""
+        if detect_file_type(data) == "image":
+            return self.audit_image(data)
+        return self.audit(extract_pdf_text(data)).model_copy(update={"source_type": "pdf"})
+
+
+def _add(first: int | None, second: int | None) -> int | None:
+    return None if first is None or second is None else first + second

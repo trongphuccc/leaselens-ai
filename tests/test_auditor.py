@@ -113,6 +113,7 @@ def test_pii_never_reaches_the_llm_or_the_embedder(mode):
     for value in ("Nguyễn Văn Mẫu", "079012345678", "0912345678"):
         assert value not in sent
         assert value not in result.model_dump_json()
+    assert "[NAME_1], CCCD: [CCCD_1], ĐT [PHONE_1]" in result.redacted_text
     assert "3.500.000 đồng" in sent
     assert result.pii_redacted_counts == {"CCCD": 1, "PHONE": 2, "NAME": 1}
     assert bool(embedder.queries) == (mode == "rag")
@@ -184,9 +185,7 @@ def make_client(replies, **settings):
 
 def test_structured_request_and_telemetry():
     client, requests, _ = make_client([gemini_reply()])
-    result = client.generate(
-        "system", "user", [types.Part.from_bytes(data=b"x", mime_type="image/png")]
-    )
+    result = client.generate("system", "user")
     assert (result.model_name, result.input_tokens, result.output_tokens) == (
         "served-model",
         100,
@@ -196,7 +195,22 @@ def test_structured_request_and_telemetry():
     config = requests[0]["generationConfig"]
     assert config["responseMimeType"] == "application/json"
     assert "verified" not in json.dumps(config)
-    assert len(requests[0]["contents"][0]["parts"]) == 2
+
+
+def test_transcription_request():
+    client, requests, _ = make_client([gemini_reply("Điều 1. Giá thuê")])
+    transcript = client.transcribe(b"photo", "image/png")
+    assert transcript.text == "Điều 1. Giá thuê"
+    assert (transcript.input_tokens, transcript.output_tokens) == (100, 25)
+    image, prompt = requests[0]["contents"][0]["parts"]
+    assert image["inlineData"]["mime_type"] == "image/png"
+    assert "Transcribe" in prompt["text"]
+    assert "responseSchema" not in requests[0]["generationConfig"]
+
+
+def test_empty_transcription_is_not_an_error():
+    client, _, _ = make_client([gemini_reply("")])
+    assert client.transcribe(b"photo", "image/png").text == ""
 
 
 def test_transient_errors_are_retried():

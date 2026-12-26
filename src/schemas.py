@@ -8,6 +8,7 @@ from pydantic.json_schema import SkipJsonSchema
 
 AuditMode = Literal["no_rag", "rag"]
 RiskSeverity = Literal["low", "medium", "high"]
+SourceType = Literal["text", "pdf", "image"]
 
 DISCLAIMER = (
     "Kết quả chỉ mang tính tham khảo và giáo dục, không phải tư vấn pháp lý. "
@@ -99,6 +100,10 @@ class PiiRedactionReport(BaseModel):
 
 class ContractAuditResult(LLMContractAuditResponse):
     """LLM output plus verification results and runtime telemetry."""
+
+    source_type: SourceType = "text"
+    # What the model saw: PII is already replaced by placeholders.
+    redacted_text: str
 
     mode: AuditMode
     prompt_version: str
