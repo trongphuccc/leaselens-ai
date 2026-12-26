@@ -21,3 +21,6 @@ eval/results/partial_report.json
 .vscode/
 .idea/
 Thumbs.db
+
+# Embedding cache, rebuilt on first use
+data/embeddings_cache*
