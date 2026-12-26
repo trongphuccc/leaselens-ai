@@ -80,7 +80,7 @@ function icon(name) {
 }
 
 const code = (text) => el("span", { class: "code" }, text);
-const kicker = (text) => el("h2", { class: "kicker" }, text);
+const clauseNumber = (index) => String(index + 1).padStart(2, "0");
 const linkButton = (label, onclick) => el("button", { type: "button", class: "link", onclick }, label);
 
 function status(name) {
@@ -99,6 +99,14 @@ function copyButton(label, text) {
     setTimeout(() => { button.textContent = label; }, 1800);
   });
   return button;
+}
+
+/** Bring a clause into view and outline it, so the eye finds it again after the jump. */
+function jumpTo(target) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+  target.focus({ preventScroll: true });
+  target.animate([{ boxShadow: "0 0 0 2px var(--ink)" }, { boxShadow: "0 0 0 2px var(--ink)", offset: 0.6 }, { boxShadow: "0 0 0 2px transparent" }], 1600);
 }
 
 async function api(path, options) {
@@ -132,9 +140,10 @@ function showTab(name) {
 for (const [index, tab] of tabs.entries()) {
   tab.addEventListener("click", () => { location.hash = tab.getAttribute("aria-controls"); });
   tab.addEventListener("keydown", (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    const next = tabs[(index + step + tabs.length) % tabs.length];
+    const target = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: -1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    const next = tabs[(target + tabs.length) % tabs.length];
     next.focus();
     next.click();
   });
@@ -187,7 +196,7 @@ function showFile() {
   $("preview-body").replaceChildren(...(!file ? [] : type === "image"
     ? [el("img", { src: previewUrl, alt: "Contract photo to audit" })]
     : [el("iframe", { src: `${previewUrl}#toolbar=0&navpanes=0&view=FitH`, title: "PDF to audit" })]));
-  $("preview-name").textContent = file ? `${file.name} · ${Math.ceil(file.size / 1024).toLocaleString("en")} KB` : "";
+  $("preview-name").textContent = file ? `${file.name} (${Math.ceil(file.size / 1024).toLocaleString("en")} KB)` : "";
 }
 
 function setFile(file) {
@@ -355,7 +364,12 @@ function highlight(redactedText, findings) {
     const covering = quotes.filter((q) => q.start <= start && start < q.end).map((q) => q.finding);
     if (!covering.length) return content;
     const severity = SEVERITIES[Math.max(...covering.map((finding) => SEVERITIES.indexOf(finding.severity)))];
-    return el("mark", { class: `sev-${severity}`, title: covering.map((finding) => CATEGORIES[finding.category]).join(", ") }, content);
+    const starting = quotes.filter((q) => q.start === start).map((q) => findings.indexOf(q.finding));
+    return el("mark", { class: `sev-${severity}`, title: covering.map((finding) => CATEGORIES[finding.category]).join(", ") },
+      ...starting.map((number) => el("button", {
+        type: "button", class: "clause-ref", id: `mark-${number + 1}`, "aria-label": `Go to flagged clause ${number + 1}`,
+        onclick: () => jumpTo($(`finding-${number + 1}`)),
+      }, clauseNumber(number))), content);
   });
   return { nodes, found: new Set(quotes.map((quote) => quote.finding)) };
 }
@@ -371,9 +385,19 @@ function redactionStrip(result, nodes, open) {
   const toggle = el("span", {}, "Redacted contract", icon("chevron"));
   const transcript = el("div", { class: "transcript", tabindex: "0", role: "region", "aria-label": "Redacted contract" }, ...nodes);
   // Skip the title lines and start at the first masked value or flagged clause.
-  const start = () => { transcript.scrollTop = (transcript.querySelector(".token, mark")?.offsetTop ?? 0) - 8; };
+  const start = () => { transcript.scrollTop = (transcript.querySelector(".token, mark")?.offsetTop ?? 0) - 3; };
   return el("details", { class: "pii", open: open ? "" : null, ontoggle: start },
     el("summary", {}, el("span", {}, counts.length ? `${label}: ${counts.join(" · ")}` : "NO PII DETECTED"), toggle), transcript);
+}
+
+/** Jump from a flagged clause to its place in the redacted contract, opening the contract if needed. */
+function showInContract(index) {
+  const details = document.querySelector(".pii");
+  const jump = () => jumpTo($(`mark-${index + 1}`));
+  if (details.open) return jump();
+  // Opening scrolls the contract to its start, so wait for that before the jump.
+  details.addEventListener("toggle", jump, { once: true });
+  details.open = true;
 }
 
 // --- Law excerpts ---
@@ -391,7 +415,6 @@ const excerpt = (chunk) => el("section", { class: "excerpt" },
   el("small", {}, chunk.note));
 
 async function openCitation(citation, check) {
-  $("law-kicker").textContent = "Cited law";
   $("law-title").textContent = citation.article_ref;
   const [, meaning] = CITATION_STATUS[check.status];
   const summary = el("div", { class: `law-status ${citation.verified ? "verified" : "unverified"}` }, status(check.status), meaning);
@@ -426,11 +449,12 @@ function citationBadge({ total, verified }) {
 }
 
 function findingCard(finding, index, checks, wasFound) {
-  return el("li", { class: `finding sev-${finding.severity}` },
+  return el("li", { class: `finding sev-${finding.severity}`, id: `finding-${index + 1}`, tabindex: "-1" },
     el("header", {},
-      el("span", { class: "index" }, String(index + 1).padStart(2, "0")),
+      el("span", { class: "index" }, clauseNumber(index)),
       el("h3", { lang: "vi" }, CATEGORIES[finding.category]),
       code(finding.category),
+      wasFound ? linkButton("Show in contract", () => showInContract(index)) : null,
       el("span", { class: "severity" }, SEVERITY_TAGS[finding.severity])),
     el("blockquote", { lang: "vi" }, finding.clause_quote),
     wasFound ? null : el("p", {}, "This quote does not match the contract word for word."),
@@ -441,7 +465,7 @@ function findingCard(finding, index, checks, wasFound) {
       }, el("span", { lang: "vi" }, citation.article_ref), status(checks[position].status)))
       : [code("No retrieved excerpt supports this finding, so no law is cited.")])),
     el("div", { class: "revision" },
-      el("h4", { class: "kicker" }, "Suggested revision"),
+      el("h4", { class: "label" }, "Suggested revision"),
       copyButton("Copy", finding.suggested_revision),
       el("p", { lang: "vi" }, finding.suggested_revision)));
 }
@@ -467,10 +491,10 @@ function renderResult(result, isPreview = false) {
       scoreBar(result.risk_score),
       el("p", { lang: "vi" }, result.summary)),
     redactionStrip(result, nodes, isPreview),
-    el("div", { class: "section-title" }, kicker(`Flagged clauses (${cards.length})`)),
+    el("div", { class: "section-title" }, el("h2", {}, `Flagged clauses (${cards.length})`)),
     cards.length ? el("ol", {}, ...cards) : el("p", { class: "finding" }, "No unfair clause was found."),
     ...(result.missing_protections.length ? [el("div", { class: "missing" },
-      kicker("Missing protections"),
+      el("h2", {}, "Missing protections"),
       el("ul", { lang: "vi" }, ...result.missing_protections.map((item) => el("li", {}, icon("box"), item))))] : []),
     el("p", { class: "telemetry" }, ...[
       `mode: ${result.mode}`, result.model_name, `${Math.round(result.latency_ms).toLocaleString("en")} ms`,
@@ -531,12 +555,13 @@ function groupErrors(errors) {
 function renderErrors(errors) {
   const visible = 6;
   const rows = groupErrors(errors).map((group, index) => {
+    // The labels show on narrow screens, where each row becomes a block.
     const row = el("tr", {},
       el("td", {}, group.category),
-      el("td", { lang: "vi" }, group.no_rag_ref),
-      el("td", {}, status(group.status)),
-      el("td", { lang: "vi" }, ...(group.rag.size ? [...group.rag].map((ref) => el("div", {}, ref)) : ["None: no citation given"])),
-      el("td", {}, group.contracts.join(", ")));
+      el("td", { lang: "vi", "data-label": "No-RAG" }, group.no_rag_ref),
+      el("td", { "data-label": "Verifier" }, status(group.status)),
+      el("td", { lang: "vi", "data-label": "Hybrid RAG" }, ...(group.rag.size ? [...group.rag].map((ref) => el("div", {}, ref)) : ["None: no citation given"])),
+      el("td", { "data-label": "Contracts" }, group.contracts.join(", ")));
     row.hidden = index >= visible;
     return row;
   });
@@ -560,10 +585,7 @@ async function loadBenchmark() {
   try {
     const { metadata, retrieval_summary: retrieval, audit_summary: summary, citation_errors: errors, uncited_findings: uncited } = await api("/api/benchmark");
     const { no_rag: base, rag } = summary;
-    $("benchmark-meta").textContent = [
-      `${metadata.n_contracts} synthetic contracts`, `${retrieval.hybrid_rrf.n_queries} retrieval queries`, metadata.configured_model,
-      metadata.embedding_model, `top_k=${metadata.top_k}`, `temp=${metadata.temperature.toFixed(1)}`, metadata.created_at.slice(0, 10),
-    ].join(" · ");
+    $("benchmark-meta").textContent = `${metadata.n_contracts} synthetic contracts and ${retrieval.hybrid_rrf.n_queries} retrieval queries, run on ${metadata.created_at.slice(0, 10)} with ${metadata.configured_model} at temperature ${metadata.temperature} and ${metadata.embedding_model}, ${metadata.top_k} excerpts per contract.`;
 
     const rows = Object.fromEntries(AUDIT_METRICS.map((metric) => [metric[0], compare(metric, base, rag)]));
     const { citation_grounding_rate: grounding, citation_accuracy: accuracy, hallucinated_law_rate: hallucinated, mean_latency_ms: latency } = rows;

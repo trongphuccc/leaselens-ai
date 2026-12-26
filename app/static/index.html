@@ -75,7 +75,7 @@
         <p class="privacy" id="privacy"></p>
 
         <div class="samples" id="samples" hidden>
-          <h2 class="kicker">Test contracts</h2>
+          <h2 class="label">Test contracts</h2>
           <ul id="sample-list"></ul>
         </div>
 
@@ -90,18 +90,15 @@
 
       <article class="report" id="report" aria-label="Audit report" aria-busy="false">
         <div class="state" id="state-empty">
-          <h2 class="kicker">Audit report</h2>
-          <p class="state-title">No contract audited</p>
+          <h2 class="state-title">No contract audited</h2>
           <p>Paste a lease, upload a file or load a test contract, then choose Audit Contract.</p>
         </div>
         <div class="state" id="state-loading" hidden>
-          <h2 class="kicker">Audit running</h2>
-          <p class="state-title mono" id="elapsed">0.0 s</p>
+          <h2 class="state-title">Audit running, <span id="elapsed">0.0 s</span></h2>
           <p id="loading-note"></p>
         </div>
         <div class="state" id="state-error" hidden>
-          <h2 class="kicker">Audit failed</h2>
-          <p class="state-title">No report was returned</p>
+          <h2 class="state-title">The audit failed, so there is no report</h2>
           <p id="error-text"></p>
           <button type="button" class="button" id="retry">Audit again</button>
         </div>
@@ -115,14 +112,14 @@
   <section id="benchmark" role="tabpanel" aria-labelledby="tab-benchmark" hidden>
     <header class="page-head">
       <h1>RAG Evaluation Report</h1>
-      <p class="mono" id="benchmark-meta">Loading the benchmark report.</p>
+      <p id="benchmark-meta">Loading the benchmark report.</p>
     </header>
     <div id="benchmark-body" hidden>
       <dl class="headline" id="headline"></dl>
 
       <div class="pair">
         <section class="panel">
-          <header><p class="kicker">Table 1</p><h2>No-RAG vs Hybrid RAG</h2></header>
+          <header><h2><span class="ref-no">Table 1.</span> No-RAG vs Hybrid RAG</h2></header>
           <div class="table-scroll">
             <table class="metrics">
               <thead><tr><th scope="col">Metric</th><th scope="col">No-RAG</th><th scope="col">RAG</th><th scope="col">Delta</th></tr></thead>
@@ -131,7 +128,7 @@
           </div>
         </section>
         <figure class="panel">
-          <figcaption><p class="kicker">Figure 1</p><h2>Audit quality by mode</h2></figcaption>
+          <figcaption><h2><span class="ref-no">Figure 1.</span> Audit quality by mode</h2></figcaption>
           <a href="/assets/eval_rag_vs_norag.png" target="_blank" rel="noopener" title="Open full size"><img src="/assets/eval_rag_vs_norag.png" width="3150" height="1500" alt="Bar chart comparing No-RAG and Hybrid RAG on six quality metrics"></a>
           <div class="note" id="benchmark-note"></div>
         </figure>
@@ -139,7 +136,7 @@
 
       <div class="pair">
         <section class="panel">
-          <header><p class="kicker">Table 2</p><h2>Retrieval ablation</h2></header>
+          <header><h2><span class="ref-no">Table 2.</span> Retrieval ablation</h2></header>
           <div class="table-scroll">
             <table class="metrics">
               <thead><tr><th scope="col">Metric</th><th scope="col">BM25</th><th scope="col">Dense</th><th scope="col">Hybrid RRF</th></tr></thead>
@@ -149,13 +146,13 @@
           <div class="note" id="retrieval-note"></div>
         </section>
         <figure class="panel">
-          <figcaption><p class="kicker">Figure 2</p><h2>Retrieval quality by method</h2></figcaption>
+          <figcaption><h2><span class="ref-no">Figure 2.</span> Retrieval quality by method</h2></figcaption>
           <a href="/assets/eval_retrieval_comparison.png" target="_blank" rel="noopener" title="Open full size"><img src="/assets/eval_retrieval_comparison.png" width="3150" height="1500" alt="Bar chart comparing BM25, dense and hybrid retrieval"></a>
         </figure>
       </div>
 
       <section class="panel block">
-        <header><p class="kicker">Table 3</p><h2>Citation error &amp; hallucination analysis</h2></header>
+        <header><h2><span class="ref-no">Table 3.</span> Citation error &amp; hallucination analysis</h2></header>
         <div class="table-scroll">
           <table class="errors">
             <thead><tr><th scope="col">Clause category</th><th scope="col">No-RAG cited</th><th scope="col">Verifier status</th><th scope="col">Hybrid RAG cited</th><th scope="col">Contracts</th></tr></thead>
@@ -178,7 +175,7 @@
 
     <section class="panel block">
       <header class="corpus-head">
-        <div><p class="kicker">Table 4</p><h2>Legal corpus reference</h2></div>
+        <h2>Legal corpus reference</h2>
         <label class="sr-only" for="law-filter">Filter by law</label>
         <select id="law-filter"><option value="">All laws</option></select>
         <input type="search" id="corpus-search" placeholder="Search article, keyword or text" aria-label="Search the corpus">
@@ -203,7 +200,7 @@
 
 <dialog id="law-dialog" aria-labelledby="law-title">
   <header>
-    <div><p class="kicker" id="law-kicker"></p><h2 id="law-title"></h2></div>
+    <h2 id="law-title"></h2>
     <form method="dialog"><button class="button" autofocus>Close</button></form>
   </header>
   <div id="law-body"></div>
