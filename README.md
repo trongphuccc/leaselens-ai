@@ -1,4 +1,4 @@
-                                                                        # LeaseLens AI
+ # LeaseLens AI
 
 **Finds unfair clauses in Vietnamese rental contracts, and checks every law it cites in code before showing it.**
 
